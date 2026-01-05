@@ -20,32 +20,34 @@ function BrandCard({ name, slug, logo, scale = 1 }: BrandCardProps) {
     <motion.div variants={fadeInUp}>
       <Link href={`/brands/${slug}`}>
         <motion.div
-          className="relative aspect-[4/3] glass-card rounded-lg overflow-hidden group cursor-pointer"
+          className="relative aspect-[4/3] glass-card rounded-lg overflow-hidden group cursor-pointer flex flex-col"
           whileHover={{
             y: -8,
             borderColor: 'rgba(212, 175, 55, 0.5)',
           }}
           transition={{ duration: 0.3 }}
         >
-          {/* Brand logo */}
-          <div className="absolute inset-0 flex items-center justify-center p-8">
-            <div className="relative w-full h-full flex items-center justify-center">
-              <Image
-                src={logo}
-                alt={`${name} logo`}
-                width={Math.round(140 * scale)}
-                height={Math.round(100 * scale)}
-                className="object-contain max-h-20 md:max-h-24 w-auto group-hover:scale-110 transition-transform duration-300"
-                style={{ transform: `scale(${scale})` }}
-              />
-            </div>
-            <p className="absolute bottom-6 text-sm text-bpm-text-muted group-hover:text-bpm-gold transition-colors">
+          {/* Brand logo area */}
+          <div className="flex-1 flex items-center justify-center p-6 pb-2">
+            <Image
+              src={logo}
+              alt={`${name} logo`}
+              width={Math.round(140 * scale)}
+              height={Math.round(100 * scale)}
+              className="object-contain max-h-16 md:max-h-20 w-auto group-hover:scale-110 transition-transform duration-300"
+              style={{ transform: `scale(${scale})` }}
+            />
+          </div>
+
+          {/* View Services text at bottom */}
+          <div className="pb-4 text-center">
+            <p className="text-sm text-bpm-text-muted group-hover:text-bpm-gold transition-colors">
               View Services
             </p>
           </div>
 
           {/* Hover gradient overlay */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-bpm-gold/10 to-transparent" />
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-bpm-gold/10 to-transparent pointer-events-none" />
         </motion.div>
       </Link>
     </motion.div>
